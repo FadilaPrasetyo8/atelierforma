@@ -1,65 +1,218 @@
+import AboutSection from "@/components/AboutSection";
+import CTASection from "@/components/CtaSection";
+import FeaturedProjects from "@/components/FeaturedProjects";
+import HeroSection from "@/components/HeroSection";
+import Navbar from "@/components/Navbar";
+import ServicesSection from "@/components/ServiceSection";
+import TestimonialSection from "@/components/TestimonialSection";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <div
+        className="
+          pointer-events-none
+          fixed inset-0
+          z-999
+          opacity-[0.015]
+          mix-blend-soft-light
+        "
+        style={{
+          backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')",
+        }}
+      />
+      <Navbar />
+      <HeroSection />
+      <FeaturedProjects />
+      <AboutSection />
+      <ServicesSection />
+      <TestimonialSection />
+      <CTASection />
+      <footer
+        className="
+    relative overflow-hidden
+    border-t border-border
+    bg-background
+  "
+      >
+        {/* Glow */}
+        <div
+          className="
+      absolute bottom-0 left-1/2
+      -translate-x-1/2
+      w-[400px] h-[400px]
+      rounded-full
+      bg-white/5
+      blur-[140px]
+      pointer-events-none
+    "
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          {/* Top */}
+          <div
+            className="
+        py-20 md:py-24
+        flex flex-col gap-16
+        lg:flex-row
+        lg:items-start
+        lg:justify-between
+      "
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {/* Brand */}
+            <div className="max-w-xl">
+              <div
+                className="
+            font-[var(--font-heading)]
+            text-4xl
+            font-black
+            tracking-[-0.07em]
+            text-foreground
+          "
+              >
+                Atelier Forma
+              </div>
+
+              <p
+                className="
+            mt-6
+            max-w-lg
+            text-lg
+            leading-relaxed
+            text-muted-foreground
+          "
+              >
+                Contemporary architecture studio focused on creating timeless living spaces through
+                minimalism, elegance, and refined design.
+              </p>
+            </div>
+
+            {/* Links */}
+            <div
+              className="
+          grid grid-cols-2
+          gap-12 md:gap-20
+        "
+            >
+              {/* Navigation */}
+              <div>
+                <div
+                  className="
+              text-xs
+              font-bold
+              uppercase tracking-[0.2em]
+              text-foreground
+            "
+                >
+                  Navigation
+                </div>
+
+                <div
+                  className="
+              mt-6
+              flex flex-col gap-4
+            "
+                >
+                  {[
+                    ["Home", "#home"],
+                    ["Projects", "#projects"],
+                    ["About", "#about"],
+                    ["Services", "#services"],
+                  ].map(([label, href]) => (
+                    <a
+                      key={label}
+                      href={href}
+                      className="
+                  text-sm
+                  text-muted-foreground
+                  transition-colors duration-300
+                  hover:text-foreground
+                "
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Contact */}
+              <div>
+                <div
+                  className="
+              text-xs
+              font-bold
+              uppercase tracking-[0.2em]
+              text-foreground
+            "
+                >
+                  Contact
+                </div>
+
+                <div
+                  className="
+              mt-6
+              flex flex-col gap-4
+            "
+                >
+                  <a
+                    href="mailto:hello@atelierforma.com"
+                    className="
+                text-sm
+                text-muted-foreground
+                transition-colors duration-300
+                hover:text-foreground
+              "
+                  >
+                    hello@atelierforma.com
+                  </a>
+
+                  <a
+                    href="#"
+                    className="
+                text-sm
+                text-muted-foreground
+                transition-colors duration-300
+                hover:text-foreground
+              "
+                  >
+                    Instagram
+                  </a>
+
+                  <a
+                    href="#"
+                    className="
+                text-sm
+                text-muted-foreground
+                transition-colors duration-300
+                hover:text-foreground
+              "
+                  >
+                    Behance
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom */}
+          <div
+            className="
+        border-t border-border
+        py-6
+        flex flex-col gap-3
+        text-sm text-muted-foreground
+        md:flex-row
+        md:items-center
+        md:justify-between
+      "
           >
-            Documentation
-          </a>
+            <p>© {new Date().getFullYear()} Atelier Forma. All rights reserved.</p>
+
+            <p>Designed with timeless minimalism.</p>
+          </div>
         </div>
-      </main>
-    </div>
+      </footer>
+    </>
   );
 }
