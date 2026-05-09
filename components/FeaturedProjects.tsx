@@ -8,8 +8,7 @@ const projects = [
     title: "Norr Residence",
     category: "Residential Architecture",
     year: "2025",
-    image:
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=2070&auto=format&fit=crop",
+    image: "/images/housealter2.png",
   },
 
   {
@@ -24,8 +23,7 @@ const projects = [
     title: "Forma Pavilion",
     category: "Luxury Villa",
     year: "2025",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=2070&auto=format&fit=crop",
+    image: "/images/hosealter.jpg",
   },
 ];
 
